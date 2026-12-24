@@ -9,7 +9,7 @@
 # file, no apiKey setting, and a retry on rate limits and server errors.
 #
 # It replaces the placeholder names everywhere, renames the files, and then you
-# run `npm install`, `npm run plugin:build` and `npm run check`.
+# run `npm install`, `npm run format`, `npm run plugin:build` and `npm run check`.
 set -euo pipefail
 
 no_key=0
@@ -64,6 +64,7 @@ if [ "$no_key" = 1 ]; then
     fs.writeFileSync("openclaw.plugin.json", JSON.stringify(m, null, 2) + "\n");
   '
   sed -i '/src\/credentials.ts/d' AGENTS.md
+  sed -i '/^- The API key goes in a header only/,/^  keys\.$/d' AGENTS.md
   sed -i 's#, "src/credentials.ts"##' vitest.config.ts
 fi
 rm -rf scripts/variants
@@ -73,4 +74,4 @@ mv src/example-client.test.ts "src/${slug}-client.test.ts"
 mv skills/example-plugin "skills/${slug}"
 
 [ "$no_key" = 1 ] && echo "Keyless variant applied. Check README.md for any mention of an API key."
-echo "Renamed to ${slug}. Next: npm install, npm run plugin:build, npm run check."
+echo "Renamed to ${slug}. Next: npm install, npm run format, npm run plugin:build, npm run check."
