@@ -28,6 +28,9 @@ cd "$root"
 
 camel="$(printf '%s' "$display" | sed -E 's/[^A-Za-z0-9]+/ /g' | awk '{for(i=1;i<=NF;i++)printf "%s%s",toupper(substr($i,1,1)),substr($i,2)}')"
 snake="$(printf '%s' "$slug" | tr '-' '_')"
+# A class name cannot start with a digit, so "101domain MCP" would give an invalid
+# "101domainMCPClient". Put "Plugin" in front when that happens.
+case "$camel" in [0-9]*) camel="Plugin${camel}"; echo "Note: the name starts with a digit, so class names start with Plugin (for example ${camel}Client)." ;; esac
 
 # The variants are copied in after the replacement, so leave them out of it only when unused.
 files="$(git ls-files -z 2>/dev/null | tr '\0' '\n' | grep -v -E '^(package-lock\.json|assets/icon\.png|scripts/rename\.sh)$' || true)"
