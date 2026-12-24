@@ -26,6 +26,8 @@ If the service you wrap needs no API key, add `--no-key` first: `scripts/rename.
 
 Then delete `scripts/rename.sh`. Also set the copyright holder in `LICENSE`, the author in `package.json`, and the names in `.github/CODEOWNERS`.
 
+A name or slug that starts with a digit, such as `101domain-mcp`, works: the script puts `Plugin` in front of class names so they stay valid (`Plugin101domainMCPClient`). Tool names and file names keep the digit. If you would rather have a different class name, rename it by hand after the script runs.
+
 ## 3. Write the plugin
 
 - Put every HTTP call in the client class in `src/<slug>-client.ts`. Keep `src/index.ts` as wiring.
